@@ -62,7 +62,7 @@ function SplashDiv({ game, julianDate, appProp }) {
   useEffect(() => {
     async function fetchPDGA() {
       try {
-        const data = await getData_pdga("1");
+        const data = await getData_pdga("Smith");
         setPdgaData(data);
       } catch (error) {
         console.error("PDGA request failed:", error);
@@ -86,7 +86,7 @@ function SplashDiv({ game, julianDate, appProp }) {
    
     return (
       <div>
-        pdga data: {pdgaData}
+        pdga data: {pdgaData} 
         <h3> Welcome to {appTxt}! </h3>
         <p> {appTxt} is a game to test you knowldege of Vehicle Repair. </p>
         <p> Begin by clicking the Yellow START button above. </p>
