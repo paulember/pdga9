@@ -62,7 +62,7 @@ function SplashDiv({ game, julianDate, appProp }) {
   useEffect(() => {
     async function fetchPDGA() {
       try {
-        const data = await getData_pdga("Smith");
+        const data = await getData_pdga("cease");
         setPdgaData(data);
       } catch (error) {
         console.error("PDGA request failed:", error);

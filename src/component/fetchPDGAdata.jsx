@@ -1,28 +1,25 @@
 export async function getData_pdga(pdga_number) {
-    console.log("getData_AAA");
+
+  console.log("getData_AAA_pdga_Number", pdga_number);
 
   try {
-    const response = await fetch(
-      `https://api.pdga.com/services/json/players?last_name={pdga_number}`
-    
-  
+    console.log("getData_BEFORE_FETCH");
 
+    const response = await fetch(
+      `/api/pdga?last_name=${encodeURIComponent(pdga_number)}`
     );
-console.log("getData_B");
-    if (!response.ok) {
-      console.log("getData_C");
-      throw new Error(`API request failed: ${response.status}`);
-      
-    }
-console.log("getData_D");
-   const text = await response.text();
-   console.log("Response:", text);
-console.log("Response END");
+
+    console.log("getData_B_pdga", response.status);
+    console.log("Content-Type:", response.headers.get("content-type"));
+
+    const data = await response.json();
+
+    console.log("getData_C", data);
 
     return data;
 
   } catch (error) {
-    console.error("PDGA request failed:", error);
+    console.error("getData_ERROR", error);
     throw error;
   }
 }
