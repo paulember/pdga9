@@ -57,7 +57,7 @@ const QRCodeDiv = ({ appProp }) => {
 
 function SplashDiv({ game, julianDate, appProp }) {
 
-  const [pdgaData, setPdgaData] = useState(null);
+  const [pdgaData, setPdgaData] = useState([]);
 
   useEffect(() => {
     async function fetchPDGA() {
@@ -86,7 +86,26 @@ function SplashDiv({ game, julianDate, appProp }) {
    
     return (
       <div>
-        pdga data: {pdgaData} 
+     
+        
+        
+{pdgaData && pdgaData.map((player) => (
+  <div key={player.pdga_number}>
+    {player.first_name} {player.last_name}
+    <br />
+    PDGA: {player.pdga_number}
+    <br />
+    Classification: {player.classification}
+    <br />
+    Location: {player.state_prov}, {player.country}
+    <br />
+    Rating: {player.rating}
+    <br />
+    ######
+  </div>
+))}
+
+
         <h3> Welcome to {appTxt}! </h3>
         <p> {appTxt} is a game to test you knowldege of Vehicle Repair. </p>
         <p> Begin by clicking the Yellow START button above. </p>
