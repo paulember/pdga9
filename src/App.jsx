@@ -35,7 +35,7 @@ export default function App() {
   let currentTime;
   const override = localStorage.getItem("dateOverride");
 
-  const dataLibrary = "carTalkDaily";
+  const dataLibrary = "pdga9";
   const {
     data: appPropData,
     isLoading: isLoadingAppPropsMsg,
@@ -435,11 +435,13 @@ export default function App() {
 
       for (let i = 0; i <= 5; i++) {
         for (let j = 0; j < wineDataLength; j++) {
-          const tastingNoteLength = wineData[j].tastingNote.length;
+
+    const tastingNoteLength = (wineData[j].tastingNote || []).length;
           for (let jNote = 0; jNote < tastingNoteLength; jNote++)
             if (wineData[j].tastingNote[jNote] == vennKey[i]) {
-              dusanArray[j]++;
-            }
+              dusanArray[j]++;}
+
+       
         }
 
         let largestNumber = dusanArray[0];
@@ -454,9 +456,7 @@ export default function App() {
         setDusanBottle(wineData[largestIndex].style);
 
         setDusanNotes(
-          `(${largestNumber}) - ${wineData[largestIndex].tastingNote.join(
-            ", "
-          )}`
+          `(${largestNumber}) - ${(wineData[largestIndex].tastingNote || []).join(", ")}`
         );
       }
       setVennLabel(vennKey.flat());
